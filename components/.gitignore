@@ -1,0 +1,9 @@
+@"
+node_modules/
+.next/
+.env
+.env.local
+dist/
+build/
+out/
+"@ | Out-File -Encoding utf8 .gitignore

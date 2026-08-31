@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
   { label: "Home",     href: "#home" },
@@ -10,42 +9,6 @@ const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Contact",  href: "#contact" },
 ];
-
-function SunIcon() {
-  return (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} className="w-[18px] h-[18px]">
-      <circle cx="12" cy="12" r="4" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} className="w-[18px] h-[18px]">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
-  );
-}
-
-function ThemeToggle() {
-  const { theme, toggle, mounted } = useTheme();
-  const isDark = mounted && theme === "dark";
-  return (
-    <button
-      onClick={toggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="flex items-center gap-2 group"
-    >
-      <span className={`transition-colors duration-200 ${isDark ? "text-[#38BDF8]" : "text-[#64748B] group-hover:text-[#0F766E]"}`}>
-        {mounted ? (isDark ? <SunIcon /> : <MoonIcon />) : <MoonIcon />}
-      </span>
-      <span className={`relative inline-flex w-11 h-6 rounded-full transition-colors duration-300 flex-shrink-0 ${isDark ? "bg-[#38BDF8]" : "bg-[#D1D5DB]"}`}>
-        <span className={`absolute top-[3px] w-[18px] h-[18px] bg-white rounded-full shadow transition-all duration-300 ${isDark ? "left-[23px]" : "left-[3px]"}`} />
-      </span>
-    </button>
-  );
-}
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -103,7 +66,6 @@ export default function Navigation() {
           </ul>
 
           <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
             <a href="mailto:vivekjoshi.53107@gmail.com"
               className="px-4 py-2 text-sm font-semibold rounded-lg transition-colors duration-200 text-white bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#38BDF8] dark:text-[#0F172A] dark:hover:bg-[#0EA5E9]">
               Hire Me
@@ -111,7 +73,6 @@ export default function Navigation() {
           </div>
 
           <div className="md:hidden flex items-center gap-3">
-            <ThemeToggle />
             <button onClick={() => setMenuOpen(!menuOpen)} className="flex flex-col gap-1.5 p-1.5" aria-label="Toggle menu">
               <span className={`block w-5 h-[1.5px] bg-[#172033] dark:bg-[#F8FAFC] transition-all duration-300 origin-center ${menuOpen ? "rotate-45 translate-y-[6px]" : ""}`} />
               <span className={`block w-5 h-[1.5px] bg-[#172033] dark:bg-[#F8FAFC] transition-all duration-300 ${menuOpen ? "opacity-0 scale-x-0" : ""}`} />
